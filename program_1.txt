@@ -1,0 +1,33 @@
+一、	实验目的
+（1）	学习分布式架构基础知识。
+（2）	掌握SpringCloud微服务架构基础知识。
+（3）	了解微服务架构中服务注册中心的基本作用。
+（4）	掌握服务注册中心的创建和配置。
+（5）	掌握微服务架构中服务的注册与发现方法。
+（6）	掌握服务注册中心集群的创建和配置。
+
+二、实验要求
+（1）	SpringCloud版本必须为2025.1.0及以上（即Moorgate），建议采用最新版本2025.1.1。
+（2）	SpringBoot版本必须为4.0.1及以上，建议采用最新版本。
+（3）	服务注册中心产品可选用Eureka。
+
+三、实验内容
+（1）	使用IntelliJ IDEA新建Maven父工程，使用Dependency Management在父工程中声明相应组件依赖（包括SpringCloud和SpringBoot），锁定版本号。
+（2）	使用IntelliJ IDEA新建多个Maven子工程，分别实现多个服务调用者和服务消费者（使用不同端口号），服务的实现可自行确定，只需完成简单的服务逻辑即可。
+（3）	使用IntelliJ IDEA新建Maven子工程，完成服务注册中心实例的创建与配置。
+（4）	启动服务注册中心，展示服务注册中心管理后台。
+（5）	将多个服务调用者和服务消费者（至少两组）注册到服务注册中心，并展示结果。
+（6）	使用IntelliJ IDEA新建Maven子工程，再次新建服务注册中心实例，完成服务注册中心集群的创建和配置。
+（7）	展示集群中服务注册中心的相互注册过程，展示微服务元数据的相互备份过程。
+（8）	使用服务注册中心完成远程服务的发现与远程调用。
+
+现有工程结构
+Demo1（父工程，Spring Cloud 2025.1.1 + Spring Boot 4.0.3）
+├── Service_Entity              # 公共实体
+├── Eureka_Server_8761          # 注册中心节点1
+├── Eureka_Server_8762          # 注册中心节点2（集群）
+├── Service_Provider_11000      # 用户服务 provider-service
+├── Service_Provider_12000      # 订单服务 order-service
+├── Service_Consumer_16000      # 购物车消费者 consumer-service
+└── Service_Consumer_17000      # 订单详情消费者 order-consumer-service
+
